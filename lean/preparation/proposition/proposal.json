@@ -1,0 +1,102 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Show that there exist integers $n,k$ with $1\\le k\\le n$ and a vector $\\lambda\\in\\mathbb R^n$ such that",
+      "id": "parameters-and-real-spectrum",
+      "lean_fragment": "  ∃ (n k : ℕ) (eigenvalues : Fin n → ℝ),\n    1 ≤ k ∧ k ≤ n ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le j\\le n$, let\n$$S_j(\\lambda)=\\sum_{1\\le i_1<\\cdots<i_j\\le n}\\prod_{r=1}^j\\lambda_{i_r}.$$",
+      "id": "elementary-symmetric-inequalities",
+      "lean_fragment": "    (∀ j : ℕ, 1 ≤ j → j ≤ k →\n      0 ≤ Finset.sum\n        (Finset.powersetCard j (Finset.univ : Finset (Fin n)))\n        (fun s => Finset.prod s (fun i => eigenvalues i))) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every Hermitian matrix with the specified spectrum has the form $U\\operatorname{diag}(\\lambda)U^*$ for a complex unitary matrix $U$.",
+      "id": "unitary-realizations",
+      "lean_fragment": "    ¬ (∃ U : Matrix (Fin n) (Fin n) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin n) ℂ ∧\n        (let X := U * Matrix.diagonal (fun i => (eigenvalues i : ℂ)) *\n          Matrix.conjTranspose U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A complex Hermitian matrix $X$ is $k$-locally positive semidefinite if $v^*Xv\\ge0$ for every $v\\in\\mathbb C^n$ with at most $k$ nonzero coordinates. Equivalently, every $k\\times k$ principal submatrix of $X$ is positive semidefinite.",
+      "id": "local-positive-semidefiniteness",
+      "lean_fragment": "         ∀ (s : Finset (Fin n)) (v : Fin n → ℂ),\n           s.card ≤ k → (∀ i, i ∉ s → v i = 0) →\n             0 ≤ (Finset.sum (Finset.univ : Finset (Fin n)) (fun i =>\n               Finset.sum (Finset.univ : Finset (Fin n)) (fun l =>\n                 star (v i) * X i l * v l))).re))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "but there is no complex Hermitian $n\\times n$ matrix with eigenvalues $\\lambda_1,\\ldots,\\lambda_n$ (counting multiplicity) that is $k$-locally positive semidefinite. This is the explicit counterexample question for the converse of Theorem 2.",
+      "id": "nonrealizability-and-direction",
+      "lean_fragment": "    ¬ (∃ U : Matrix (Fin n) (Fin n) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin n) ℂ ∧\n        (let X := U * Matrix.diagonal (fun i => (eigenvalues i : ℂ)) *\n          Matrix.conjTranspose U\n         ∀ (s : Finset (Fin n)) (v : Fin n → ℂ),\n           s.card ≤ k → (∀ i, i ∉ s → v i = 0) →\n             0 ≤ (Finset.sum (Finset.univ : Finset (Fin n)) (fun i =>\n               Finset.sum (Finset.univ : Finset (Fin n)) (fun l =>\n                 star (v i) * X i l * v l))).re))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-61f8d6caf039f2f085f5fd860dd794f48429a66d",
+  "reading": {
+    "en": {
+      "contribution": "This target records the existence of a real spectrum that passes the elementary symmetric polynomial tests through the chosen locality order and has no locally positive semidefinite realization on its whole complex unitary orbit.",
+      "credit": "Nathaniel Johnston, Shirin Moein, Rajesh Pereira and Sarah Plosker asked for explicit counterexamples in their 2022 paper. The Omega Institute formalized a related purity refutation whose internal trace gap supplies evidence for a dimension-five spectral example.",
+      "motivation": "Theorem Two gives a necessary spectral test for a complex Hermitian matrix to be locally positive semidefinite. An explicit infeasible spectrum would pinpoint a failure of sufficiency outside the cases settled in the paper.",
+      "statement": "Show that there exist integers $n,k$ with $1\\le k\\le n$ and a vector $\\lambda\\in\\mathbb R^n$ such that\n$$S_j(\\lambda)\\ge 0\\qquad(1\\le j\\le k),$$\nbut there is no complex Hermitian $n\\times n$ matrix with eigenvalues $\\lambda_1,\\ldots,\\lambda_n$ (counting multiplicity) that is $k$-locally positive semidefinite. This is the explicit counterexample question for the converse of Theorem 2.",
+      "title": "Counterexample to the converse spectral condition for locally positive semidefinite matrices"
+    },
+    "zh": {
+      "contribution": "本题要求存在一个实谱，使直到所选局部性阶数的初等对称多项式全部非负，同时整个复酉轨道中没有满足局部半正定性的矩阵。",
+      "credit": "纳撒尼尔·约翰斯顿、希琳·莫因、拉杰什·佩雷拉和莎拉·普洛斯克于二零二二年的论文中提出寻找具体反例。欧米伽研究所形式化了相关的纯度否证，其中的内部迹间隙为五维谱反例提供证据。",
+      "motivation": "原文定理二给出了复厄米矩阵满足局部半正定性的必要谱条件。一个具体的不可实现谱可以说明，在原文已证明的边界情形之外，这组条件并非总是充分。",
+      "statement": "证明存在整数 $n,k$，满足 $1\\le k\\le n$，以及向量 $\\lambda\\in\\mathbb R^n$，使得\n$$S_j(\\lambda)\\ge 0\\qquad(1\\le j\\le k),$$\n但不存在以 $\\lambda_1,\\ldots,\\lambda_n$ 为特征值（计入重数）的 $k$-局部半正定复 Hermitian $n\\times n$ 矩阵。这是定理 2 的逆向谱条件的具体反例存在问题。",
+      "title": "局部半正定矩阵谱条件逆命题的反例"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-042308-4E10-LocallyPositiveSemidefiniteSpectrumConverseCounterexample",
+  "review_scope": {
+    "boundary_cases": "The source covers locality one, dimension minus one and full dimension. The hypotheses use weak inequalities and include zero values. The target adds no unsupported threshold.",
+    "correspondence": {
+      "conclusion": "There exists a choice of dimension, locality and real spectrum passing those tests for which every complex Hermitian realization fails local positive semidefiniteness.",
+      "correspondence": "Finite real coordinate functions track the spectrum with multiplicity, finite subsets give each term in the symmetric sums, and the complex unitary orbit and sparse quadratic form capture exactly the excluded realizations.",
+      "definitions": "Definition One gives the sparse complex quadratic form. Equation Three defines elementary symmetric polynomials. Section Three, subsection One, gives the unitary orbit for the prescribed spectrum.",
+      "hypotheses": "The locality parameter is positive and at most the dimension. The full real spectrum is arbitrary except for the nonnegative symmetric polynomial tests from order one through locality.",
+      "reviewer": "site-review-z01UNlx2jmtB9OMPCW46CGJGFZ8Jdxvy-TNRx1t9-uM",
+      "scope": "The existence target is faithful to the request for an explicit example. The paper specifies no uniform dimension or locality threshold here. The separately posed dimension-four instance and the Theorem Three branch retain their own scope.",
+      "source_statement": "The final sentence of the third item in Section Five asks for explicit failures of the converses of Theorems Two and Three. The present target is the existential counterexample branch for Theorem Two."
+    },
+    "dependencies": "Only Mathlib is imported by the frozen target. The source correspondence uses the finite-subset form of the symmetric polynomials and the complex Hermitian spectral theorem.",
+    "domains": "Dimensions and locality orders are natural numbers, the spectra are finite real arrays, and realization matrices and support-tested vectors are over the complex field.",
+    "nonvacuity": "Admissible dimensions and locality parameters exist. The identity spectrum passes the tests and has a local positive realization, so failure of realization is an additional mathematical assertion.",
+    "preparer": "site-publication-61f8d6caf039f2f085f5fd860dd794f48429a66d",
+    "reviewer": "site-review-z01UNlx2jmtB9OMPCW46CGJGFZ8Jdxvy-TNRx1t9-uM",
+    "source_sha256": "4e1851dc1534278e374e52a6607f65f0a84d43b1bcba5c7f89d0fb54dee7383e",
+    "target_digest": "1bfb075fc7342b304ee07fad41d172466b89592091eb2d60856a2dce8b05a2d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Nathaniel Johnston",
+      "Shirin Moein",
+      "Rajesh Pereira",
+      "Sarah Plosker"
+    ],
+    "locator": "arXiv:2205.05110v2, Section 5, third item, final sentence, printed and PDF page 17. Theorem 2 and equations (3) and (4), page 6. Definition 1, page 4, and the unitary orbit description, page 7.",
+    "path": "README.md",
+    "prior_credit": "Johnston, Moein, Pereira and Plosker explicitly expected counterexamples to the two converse statements in 2022 and lacked explicit examples. The fixed team proof of the related purity question contains a trace-pairing gap for a dimension-five spectrum which yields a mathematical counterexample to the converse of Theorem 2. A dedicated public Lean statement and its bridge to this target remain to be verified.",
+    "revision": "61f8d6caf039f2f085f5fd860dd794f48429a66d",
+    "sha256": "4e1851dc1534278e374e52a6607f65f0a84d43b1bcba5c7f89d0fb54dee7383e"
+  },
+  "source_digest": "4e1851dc1534278e374e52a6607f65f0a84d43b1bcba5c7f89d0fb54dee7383e",
+  "sources": {
+    "README.md": {
+      "sha256": "4e1851dc1534278e374e52a6607f65f0a84d43b1bcba5c7f89d0fb54dee7383e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∃ (n k : ℕ) (eigenvalues : Fin n → ℝ),\n    1 ≤ k ∧ k ≤ n ∧\n    (∀ j : ℕ, 1 ≤ j → j ≤ k →\n      0 ≤ Finset.sum\n        (Finset.powersetCard j (Finset.univ : Finset (Fin n)))\n        (fun s => Finset.prod s (fun i => eigenvalues i))) ∧\n    ¬ (∃ U : Matrix (Fin n) (Fin n) ℂ,\n      U ∈ Matrix.unitaryGroup (Fin n) ℂ ∧\n        (let X := U * Matrix.diagonal (fun i => (eigenvalues i : ℂ)) *\n          Matrix.conjTranspose U\n         ∀ (s : Finset (Fin n)) (v : Fin n → ℂ),\n           s.card ≤ k → (∀ i, i ∉ s → v i = 0) →\n             0 ≤ (Finset.sum (Finset.univ : Finset (Fin n)) (fun i =>\n               Finset.sum (Finset.univ : Finset (Fin n)) (fun l =>\n                 star (v i) * X i l * v l))).re))\n",
+    "state": "preparing",
+    "target_digest": "1bfb075fc7342b304ee07fad41d172466b89592091eb2d60856a2dce8b05a2d6"
+  },
+  "target_id": "proposition"
+}

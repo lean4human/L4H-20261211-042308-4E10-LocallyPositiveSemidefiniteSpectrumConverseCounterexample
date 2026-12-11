@@ -24,6 +24,30 @@
           "value": "此猜想涉及具有局部正性的复 Hermitian 矩阵的初等对称多项式谱不等式是否充分。找到一个不可实现的谱即可否证其普遍充分性。原文未确定维数或局部性参数的阈值。"
         }
       },
+      "review": {
+        "boundary_cases": "The source covers locality one, dimension minus one and full dimension. The hypotheses use weak inequalities and include zero values. The target adds no unsupported threshold.",
+        "correspondence": {
+          "conclusion": "There exists a choice of dimension, locality and real spectrum passing those tests for which every complex Hermitian realization fails local positive semidefiniteness.",
+          "correspondence": "Finite real coordinate functions track the spectrum with multiplicity, finite subsets give each term in the symmetric sums, and the complex unitary orbit and sparse quadratic form capture exactly the excluded realizations.",
+          "definitions": "Definition One gives the sparse complex quadratic form. Equation Three defines elementary symmetric polynomials. Section Three, subsection One, gives the unitary orbit for the prescribed spectrum.",
+          "hypotheses": "The locality parameter is positive and at most the dimension. The full real spectrum is arbitrary except for the nonnegative symmetric polynomial tests from order one through locality.",
+          "reviewer": "site-review-z01UNlx2jmtB9OMPCW46CGJGFZ8Jdxvy-TNRx1t9-uM",
+          "scope": "The existence target is faithful to the request for an explicit example. The paper specifies no uniform dimension or locality threshold here. The separately posed dimension-four instance and the Theorem Three branch retain their own scope.",
+          "source_statement": "The final sentence of the third item in Section Five asks for explicit failures of the converses of Theorems Two and Three. The present target is the existential counterexample branch for Theorem Two."
+        },
+        "dependencies": "Only Mathlib is imported by the frozen target. The source correspondence uses the finite-subset form of the symmetric polynomials and the complex Hermitian spectral theorem.",
+        "domains": "Dimensions and locality orders are natural numbers, the spectra are finite real arrays, and realization matrices and support-tested vectors are over the complex field.",
+        "evidence": {
+          "audit_sha256": "0ccbb5a8e9e6913ad6c9acd3752611992a2651eb61dd013d5d3eb73b951d99d6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b747e2c6bb9d97965b946f730555e2447af0c2cf19b26b574b0913448944837"
+        },
+        "nonvacuity": "Admissible dimensions and locality parameters exist. The identity spectrum passes the tests and has a local positive realization, so failure of realization is an additional mathematical assertion.",
+        "preparer": "site-publication-61f8d6caf039f2f085f5fd860dd794f48429a66d",
+        "reviewer": "site-review-z01UNlx2jmtB9OMPCW46CGJGFZ8Jdxvy-TNRx1t9-uM",
+        "source_sha256": "4e1851dc1534278e374e52a6607f65f0a84d43b1bcba5c7f89d0fb54dee7383e",
+        "target_digest": "1bfb075fc7342b304ee07fad41d172466b89592091eb2d60856a2dce8b05a2d6"
+      },
       "source": {
         "authors": [
           "Nathaniel Johnston",
@@ -37,7 +61,7 @@
         "revision": "61f8d6caf039f2f085f5fd860dd794f48429a66d",
         "sha256": "4e1851dc1534278e374e52a6607f65f0a84d43b1bcba5c7f89d0fb54dee7383e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1bfb075fc7342b304ee07fad41d172466b89592091eb2d60856a2dce8b05a2d6"
     }
   }
