@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Zero dimension and zero locality are excluded by the inequalities. All positive dimensions with legal locality remain in the quantifier.",
+      "clause": "parameters-and-real-spectrum",
+      "conclusion": "This clause supplies the parameters for one counterexample and does not require one in each dimension.",
+      "definitions": "The spectrum is represented by a real function on the finite coordinate index type, retaining repeated values.",
+      "dependencies": "Finite indexing uses Mathlib Fin and supplies the coordinate set for the symmetric sums and the matrices.",
+      "hypotheses": "The lower bound on locality and the upper bound by dimension are explicit conjuncts on natural numbers.",
+      "nonvacuity": "Dimension five and locality two meet the parameter inequalities. Parameter admissibility alone does not establish the counterexample.",
+      "quantifiers": "There exist a dimension, a locality parameter and a full sequence of real eigenvalues of that dimension.",
+      "scope_and_credit": "Equation Three and Theorem Two use real spectra and the final sentence of the third item in Section Five asks for examples.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first order gives the sum of the eigenvalues. The order equal to locality is included, and order zero and orders above locality are untested.",
+      "clause": "elementary-symmetric-inequalities",
+      "conclusion": "The conjunct requires all the inequalities together and retains zero as an allowed value.",
+      "definitions": "The cardinality-selected subsets of the full index set enumerate each increasing index tuple exactly once, and the product takes the eigenvalue at each selected index.",
+      "dependencies": "The encoding uses finite subsets, sums and products in Mathlib. Equation Three provides the definition and Equation Four provides the test.",
+      "hypotheses": "The only spectral hypothesis is the weak inequality for each required order. Individual eigenvalues may be negative or repeated.",
+      "nonvacuity": "The zero spectrum passes the inequalities and is realizable, and the all-ones spectrum passes strictly and is realizable. Thus passing the test and realizing a spectrum remain separate conditions.",
+      "quantifiers": "For every natural order from one through the chosen locality parameter, the test requires a nonnegative value.",
+      "scope_and_credit": "The frozen statement repeats the nonnegative inequalities in Theorem Two and asks whether they can fail to suffice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated eigenvalues allow different unitaries to give the same matrix. The existential statement also allows the identity unitary.",
+      "clause": "unitary-realizations",
+      "conclusion": "Every such conjugate is Hermitian with the specified eigenvalues and every Hermitian realization of that spectrum occurs in the orbit.",
+      "definitions": "The diagonal embeds each real eigenvalue into the complex field and the third factor is the conjugate transpose of the unitary.",
+      "dependencies": "The complex Hermitian spectral theorem gives the equivalence between a prescribed spectrum and the orbit, as used in Section Three, subsection One.",
+      "hypotheses": "The membership predicate imposes exactly unitarity, and the entries of the diagonal have real source values.",
+      "nonvacuity": "The identity unitary is available for any legal dimension, so the exclusion hinges on local positivity and cannot follow from an empty orbit.",
+      "quantifiers": "The candidate realization ranges over all square complex unitary matrices of the chosen dimension.",
+      "scope_and_credit": "The orbit preserves the complex Hermitian setting of the original question and makes no real-symmetric restriction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero vector and empty support contribute zero. Testing supports up to locality includes the full chosen locality and agrees with the principal submatrix condition.",
+      "clause": "local-positive-semidefiniteness",
+      "conclusion": "The Hermitian quadratic form is real-valued, so taking its real part preserves the exact nonnegative quadratic-form condition.",
+      "definitions": "Vanishing outside a finite set encodes support inclusion. The nested sum is the conjugated first coordinate times the matrix entry times the second coordinate, summed over both indices.",
+      "dependencies": "Definition One part b supplies the support condition and part c gives the principal submatrix equivalent. The orbit already supplies Hermiticity.",
+      "hypotheses": "The support bound is inclusive and coordinates inside the set may vanish. No unit norm or real-vector restriction enters the quadratic-form test.",
+      "nonvacuity": "Every vector of sufficiently small support is tested by taking its actual nonzero index set, including each single-coordinate direction.",
+      "quantifiers": "All finite index sets of cardinality at most the locality parameter and all complex coordinate vectors supported on those sets are tested.",
+      "scope_and_credit": "The authors treat local positivity for complex Hermitian matrices. The target does not substitute global positive semidefiniteness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem Two already proves sufficiency for locality one, dimension minus one and full dimension. The separate dimension-four locality-two question is neither fixed nor decided by this target.",
+      "clause": "nonrealizability-and-direction",
+      "conclusion": "The proposition asserts a counterexample to the converse sufficiency statement. A counterexample therefore proves the registered proposition.",
+      "definitions": "A realization is any conjugate in the complex unitary orbit for which the local quadratic-form test holds.",
+      "dependencies": "The correspondence is grounded in Theorem Two, Definition One and the unitary orbit. Team proof code is outside the dependencies of the frozen target.",
+      "hypotheses": "The inequalities and the parameter bounds must all hold on the same real spectrum that fails to be realized.",
+      "nonvacuity": "With admissible parameters a real spectrum can pass the inequalities and be realized, as the diagonal identity spectrum shows. Nonrealizability is a substantive extra requirement.",
+      "quantifiers": "The outer parameters and spectrum are existential. For this spectrum, an inner existential realization satisfying the support test is negated.",
+      "scope_and_credit": "Johnston, Moein, Pereira and Plosker asked for explicit examples. This clause isolates the Theorem Two branch, which differs from the density-matrix purity question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b747e2c6bb9d97965b946f730555e2447af0c2cf19b26b574b0913448944837",
+  "repository": "lean4human/L4H-20261211-042308-4E10-LocallyPositiveSemidefiniteSpectrumConverseCounterexample",
+  "reviewer_operation": "site-review-z01UNlx2jmtB9OMPCW46CGJGFZ8Jdxvy-TNRx1t9-uM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The final sentence of the third item in Section Five, on page seventeen, supplies the independent request for an example against the converse of Theorem Two. Equation Three, Equation Four and Theorem Two on page six give the exact spectral tests and the proved boundary cases. Definition One on page four supplies complex Hermitian local positivity, and the orbit definition on page seven supplies every realization with multiplicity. The frozen text and Lean include these domains, the entire test range and the outer existence with inner nonexistence. The separate discussion of dimension four and the converse of Theorem Three are distinct questions.",
+  "source_digest": "4e1851dc1534278e374e52a6607f65f0a84d43b1bcba5c7f89d0fb54dee7383e",
+  "target_id": "proposition"
+}
